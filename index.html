@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Sincere Letter</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Courier New', Courier, monospace;
+            background: linear-gradient(#fbd6d2, #f8b7be);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+        .container {
+            max-width: 400px;
+        }
+        h2 {
+            position: relative;
+            color: #b3003c;
+            margin-bottom: 4em;
+            z-index: 4;
+        }
+        .envelope {
+            position: relative;
+            width: 200px;
+            height: 130px;
+            background: pink;
+            margin: auto;
+            /* clip-path: polygon(0 0, 100% 0, 100% 75%, 0 75%); */
+            /* border: 2px solid #e96a76; */
+        }
+        .left-flap, .right-flap {
+            position: absolute;
+            top: 30px;
+            width: 0;
+            height: 0;
+            border-top: 50px solid transparent;
+            border-bottom: 50px solid transparent;
+            /* z-index: 3; */
+        }
+        .left-flap {
+            right: 0;
+            border-right: 100px solid #f88;
+            z-index: 2;
+        }
+        .right-flap {
+            left: 0;
+            border-left: 100px solid #f88;
+            z-index: 2;
+        }
+        .bottom-flap {
+            width: 200px;
+            height: 50px;
+            position: absolute;
+            background: #f88;
+            bottom: 0;
+            left: 0;
+            z-index: 1;
+        }
+        .top-flap {
+           position: absolute;
+           top: -60px;
+           left: 0;
+           width: 0;
+           height: 0;
+           border-left: 100px solid transparent;
+           border-right: 100px solid transparent;
+           border-bottom: 60px solid #f66;
+           transform-origin: top center;
+           z-index: 4;
+        }
+        .top-flap.open {
+            transform: rotateX('180deg');
+        }
+        .letter {
+            position: absolute;
+            top: 20px;
+            left: 10px;
+            width: 180px;
+            height: 100px;
+            background-color: white;
+            padding: 15px;
+            box-sizing: border-box;
+            box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.601);
+            transform: rotateY('100%');
+            transition: all 0.6 ease;
+            opacity: 0;
+            transform: translateY(0);
+            z-index: 3;
+        }
+        .letter.show {
+            opacity: 1;
+            transform: translateY(-80%);
+            z-index: 4;
+        }
+        .buttons button {
+            position: relative;
+            margin: 10px;
+            background: none;
+            padding: 10px 20px;
+            border: 2px solid #e96a76;
+            color: #b3003c;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            z-index: 2;
+        }
+        .buttons button:hover {
+            background: #e96a76;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2> Hi, please check out ❤️ Sincere e-letter for you!</h2>
+
+        <div class="envelope">
+            <div class="left-flap" id="topFlap"></div>
+            <div class="right-flap"></div>
+            <div class="bottom-flap"></div>
+            <div class="top-flap"></div>
+            <div class="letter" id="letter">
+                <p>Hello there,<br>Will you be my wife?
+                <br><strong>Love, Becod</strong>❤️</p>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <button id="openBtn">OPEN</button>
+            <button id="closeBtn">CLOSE</button>
+        </div>
+    </div>
+    <script>
+        const openBtn = document.getElementById('openBtn');
+        const closeBtn = document.getElementById('closeBtn');
+        const letter = document.getElementById('letter');
+        const topFlap = document.getElementById('topFlap');
+
+        openBtn.addEventListener('click', () => {
+            topFlap.classList.add('open')
+            letter.classList.add('show');
+        });
+        
+        closeBtn.addEventListener('click', () => {
+            topFlap.classList.remove('open')
+            letter.classList.remove('show');
+        });
+    </script>
+</body>
+</html>
